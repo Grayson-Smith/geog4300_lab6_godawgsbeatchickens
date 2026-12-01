@@ -108,7 +108,19 @@ Elevation_map <- tm_shape(lab6_data) +
   tm_bubbles(fill = "elevation", size = 0.5, fill.scale = tm_scale_intervals(style = "fisher"))
 Elevation_map
 
-tmap_arrange(temp_map, NDVI_map, Tree_Cover_map, Elevation_map, ncols = 2, nrow = 2)
+Impervious_pct_plot <- tm_shape(lab6_data) + 
+  tm_bubbles(fill = "impervious_pct", size = 0.5, fill.scale = tm_scale_intervals(style = "fisher"))
+Impervious_pct_plot
+
+PRISM_ppt_plot <- tm_shape(lab6_data) + 
+  tm_bubbles(fill = "prism_ppt_mm", size = 0.5, fill.scale = tm_scale_intervals(style = "fisher"))
+PRISM_ppt_plot
+
+slope_map <- tm_shape(lab6_data) + 
+  tm_bubbles(fill = "slope", size = 0.5, fill.scale = tm_scale_intervals(style = "fisher"))
+slope_map
+
+tmap_arrange(temp_map, NDVI_map, Tree_Cover_map, Elevation_map, Impervious_pct_plot, PRISM_ppt_plot, slope_map, ncol = 3, nrow = 2)
 ```
 
 
