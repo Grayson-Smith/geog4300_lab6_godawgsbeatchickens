@@ -107,6 +107,8 @@ Tree_Cover_map
 Elevation_map <- tm_shape(lab6_data) +
   tm_bubbles(fill = "elevation", size = 0.5, fill.scale = tm_scale_intervals(style = "fisher"))
 Elevation_map
+
+tmap_arrange(temp_map, NDVI_map, Tree_Cover_map, Elevation_map, ncols = 2, nrow = 2)
 ```
 
 
