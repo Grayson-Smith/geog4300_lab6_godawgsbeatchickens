@@ -83,7 +83,7 @@ elevation_plot <- ggplot(lab6_data, aes(x = elevation)) +
   geom_histogram() + 
   labs(title = "Elevation (m)") 
 
-wrap_plots(LST_plot,NDVI_plot,Impervious_pct_plot,PRISM_ppt_plot,slope_plot,elevation_plot, ncol = 3) #Needed some help here, but this seems to make the plots more visually appealing and interpretable. 
+wrap_plots(LST_plot,NDVI_plot,Impervious_pct_plot,PRISM_ppt_plot,slope_plot,elevation_plot, Tree_cover_pct_plot, ncol = 4) #Needed some help here, but this seems to make the plots more visually appealing and interpretable. 
 
 ```
 
@@ -136,11 +136,20 @@ model_tree_cover_pct <- lm(lst_c~tree_cover_pct, data=lab6_data)
 model_impervious_pct <- lm(lst_c~impervious_pct, data=lab6_data)
 model_prism_precip <- lm(lst_c~prism_ppt_mm, data=lab6_data)
 model_elevation <- lm(lst_c~elevation, data=lab6_data)
-modl_slope <- lm(lst_c~slope, data=lab6_data)
+model_slope <- lm(lst_c~slope, data=lab6_data)
+
+summary(model_ndvi)
+summary(model_tree_cover_pct)
+summary(model_impervious_pct)
+summary(model_prism_precip)
+summary(model_elevation)
+summary(model_slope)
 
 ```
 
-{Discussion here}
+Model 1: LST-NDVI -- This model indicates a negative direction, a relatively large magnitude, and statistical significance. This indicates that for every 1 point increase in NDVI (which would indicate the entire positive range of the NDVI, so a more useful threshold might be for every 0.1 point increase in NDVI), temperature is expected to decrease by 25.01°C (or 2.501°C for a 0.1 point increase). This is certainly a relatively large effect. In fact, the R-squared here confirms this, noting that just NDVI alone can explain roughly 47.7% of the variation in temperature (LST).
+
+Model 2: LST-Tree Cover % -- This model indicates a negative direction, a small magnitude, and statistical significance. Here, this indicates that for every 1 percentage point increase in tree cover, the temperature decreases by 0.38°C. This change is not very large; however, it does indicate that tree cover percentage and temperature are significantly and negatively related. Despite this small magnitude, the R-squared value here suggests that tree_cover_percent is a good predictor of temperature, indicating that roughly 58.7% of the variation in temp can be explained by tree cover percent alone. 
 
 **Question 5** _Create a multivariate regression model with the variables of interest, choosing EITHER NDVI or tree cover (but not both), since both measure vegetation. You may also choose to leave out any variables that were insignificant in Q4. Use the univariate models as your guide. Print the summary of the model._
 
