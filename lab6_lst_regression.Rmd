@@ -126,7 +126,7 @@ tmap_arrange(temp_map, NDVI_map, Tree_Cover_map, Elevation_map, Impervious_pct_p
 
 **Question 3** _Based on the maps from question 2, summarise major patterns you see in the spatial distribution of these data from any of your variables of interest. How do they appear to be associated with the LST variable?_
 
-{Your response here.}
+Based on the maps created in Task 2, the most notable correlations (both of which are not entirely surprsing)
 
 **Question 4** _Create univariate models for each of the variables listed in question 1, with LST as the dependent variable. Print the summary of each model. Write a summary of those results that indicates the direction, magnitude, and significance for each model coefficient._
 
