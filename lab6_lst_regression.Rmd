@@ -126,7 +126,7 @@ tmap_arrange(temp_map, NDVI_map, Tree_Cover_map, Elevation_map, Impervious_pct_p
 
 **Question 3** _Based on the maps from question 2, summarise major patterns you see in the spatial distribution of these data from any of your variables of interest. How do they appear to be associated with the LST variable?_
 
-Based on the maps created in Task 2, the most notable correlations (both of which are not entirely surprsing)
+Based on the maps created in Task 2, the most notable correlations (both of which are not entirely surprising) to the LST variable are tree cover percent (and related NDVI value) and precip amount. The remaining variables -- elevation and impervious percentage do not appear to be as strongly correlated to any of the variables noted above. In terms of the relationships between LST (temperature), tree cover percent, and precipitation, it is relatively clear that (generally) areas with higher precipitation and tree cover tend to have lower temperatures. This trend is, as mentioned above, not unexpeted, as the majority of California's trees are located along the immedaite coastline, especially in the NW corner of the state (where the highest amounts of precip and some of the coolest temperatures also tend to occur). 
 
 **Question 4** _Create univariate models for each of the variables listed in question 1, with LST as the dependent variable. Print the summary of each model. Write a summary of those results that indicates the direction, magnitude, and significance for each model coefficient._
 
