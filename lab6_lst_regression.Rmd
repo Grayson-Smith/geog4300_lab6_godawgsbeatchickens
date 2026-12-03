@@ -251,7 +251,7 @@ On the other hand, the bptest performed above does imply that the data does have
 
 **Lab reflection:** _How do you feel about the work you did on this lab? Was it easy, moderate, or hard? What were the biggest things you learned by completing it?_
 
-I found this lab to be of moderate difficulty 
+I found this lab to be of moderate difficulty -- particularly in the need to interpret my results for Tasks 6-9 -- given that I require more practice understanding exactly how to estimate factors like magnitude in a linear regression model. At the same time (as noted in the assistance disclosure provided above), I also did have some issues with the code for Task 7; however, using outside assistance on this part of the lab helped me to gain a better understanding of how to accomplish a task similar to that one in the future (and helped me realize that this was a skill we had practiced, but that I needed to be more proficient with). Beyond that, most of the other tasks were very good practice (but not necessarily difficult) because they were similar to work we performed in class. 
 
 
 **Challenge question**
