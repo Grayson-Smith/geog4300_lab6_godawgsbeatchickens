@@ -191,13 +191,16 @@ Examining just the model1 given above,
 
 ```{r}
 #Code goes here
-residuals_plot <- ggplot(model1_all_vars_tree_pct, aes(x = .resid)) +
+
+lab6_data$residuals <- residuals(model1_all_vars_tree_pct) #Needed help to realize this step
+
+residuals_plot <- ggplot(lab6_data, aes(x = residuals)) + 
   geom_histogram() +
   labs(title = "Residuals for Model1 (as examined above)")
 residuals_plot
 
-residuals_map <- ggplot(model1_all_vars_tree_pct) + 
-  geom_sf(aes(fill = df.residual))
+residuals_map <- tm_shape(lab6_data) + 
+  tm_bubbles(fill = "residuals", size = 0.5, fill.scale = tm_scale_intervals(style = "fisher"))
 residuals_map
 
 ```
