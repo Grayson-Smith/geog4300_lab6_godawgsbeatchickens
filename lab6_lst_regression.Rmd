@@ -223,7 +223,7 @@ residuals_map
 
 Starting with the histogram of the residuals, it appears that the residuals for this model are normally distributed -- providing an initial indication that there is not much of a tendency for this to model to skew toward more positive or negative estimation errors. 
 
-When examining the map of residuals to examine spatial autocorrelation, a similar story appears. Although there does appear to be some clustering of more positive residuals along the central part of CA, juxtaposed with relative clusters of negative residuals near the SW CA coastline and most of WA, the general pattern of these residuals is not overly convincing in a way that demonstrates that the residuals are particularly associated with each other in a meaningful geographic way. Combined with the relatively normal distribution examined above, this suggests to me that this model does not struggle with a certain type of error (whether that is over or under-estimation). 
+When examining the map of residuals to examine spatial autocorrelation, a similar story appears. Although there does appear to be some clustering of more positive residuals along the central part of CA, juxtaposed with relative clusters of negative residuals near the SW CA coastline and most of WA, the general pattern of these residuals is not overly convincing in a way that demonstrates that the residuals are particularly associated with each other in a meaningful geographic way. Combined with the relatively normal distribution examined above, this suggests to me that this model does not struggle with a certain type of error (whether that is over or under-estimation). It would be very interesting to diagnose why some marginal clustering of certain residuals occurs; however, that will be left to a future analysis (given that the overall spatial pattern seems to suggest a lack of meaningful spatail autocorrelation for the model as a whole). 
 
 **Question 8** _Assess any issues with multicollinearity or heteroskedastity in this model using the techniques shown in class. Run the appropriate tests and explain what their results show you._
 
@@ -236,7 +236,9 @@ vif(model1_all_vars_tree_pct)
 bptest(model1_all_vars_tree_pct)
 ```
 
-{Interpretation goes here}
+Based on the rule of thumb we learned in class concerning the VIF (variance inflation factor) test (i.e., looking for values above 4 to indicate meaningful multicollinearity), it does not appear that this is an issue for this model. I am somewhat surprised by this finding, given that I would have expected meaningful multicollinearity between the variables tree cover percentage and precip (which do appear to be more strongly related, but not to a yet overly meaningful amount); however, the values suggest that this is not the case. 
+
+On the other hand, the bptest performed above does imply that the data does have heteroskedastitic tendencies, given that it results in a statistically significant finding (meaning we can reject the null hypothesis that the data is not heteroskedastitic). This indicates to me that the model has an issue with variance changing at one of the tails of the distribution. This finding is not entirely surprising given that some (albeit incorrectly made) residual plots from Task 7 showed hints of the data become less constantly distributed on the higher end of the distribution. 
 
 **Question 9** _How would you summarise the results of this model in a sentence or two? In addition, looking at the full model and your diagnostics, do you feel this is a model that provides meaningful results? Explain your answer. As part of your answer, consider that NDVI (or tree cover), impervious surface, and LST are all derived from satellite data, and that neighboring tracts tend to have similar values. How might each of these affect how you interpret the model?_
 
@@ -249,7 +251,7 @@ bptest(model1_all_vars_tree_pct)
 
 **Lab reflection:** _How do you feel about the work you did on this lab? Was it easy, moderate, or hard? What were the biggest things you learned by completing it?_
 
-{Discussion here.}
+I found this lab to be of moderate difficulty 
 
 
 **Challenge question**
