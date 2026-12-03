@@ -120,13 +120,14 @@ slope_map <- tm_shape(lab6_data) +
   tm_bubbles(fill = "slope", size = 0.5, fill.scale = tm_scale_intervals(style = "fisher"))
 #slope_map
 
-tmap_arrange(temp_map, NDVI_map, Tree_Cover_map, Elevation_map, Impervious_pct_map, PRISM_ppt_map, slope_map, ncol = 3, nrow = 2)
+tmap_arrange(temp_map, NDVI_map, Tree_Cover_map, Elevation_map, Impervious_pct_map, PRISM_ppt_map, slope_map, ncol = 4, nrow = 2)
+
 ```
 
 
 **Question 3** _Based on the maps from question 2, summarise major patterns you see in the spatial distribution of these data from any of your variables of interest. How do they appear to be associated with the LST variable?_
 
-Based on the maps created in Task 2, the most notable correlations (both of which are not entirely surprising) to the LST variable are tree cover percent (and related NDVI value) and precip amount. The remaining variables -- elevation and impervious percentage do not appear to be as strongly correlated to any of the variables noted above. In terms of the relationships between LST (temperature), tree cover percent, and precipitation, it is relatively clear that (generally) areas with higher precipitation and tree cover tend to have lower temperatures. This trend is, as mentioned above, not unexpected, as the majority of California's trees are located along the immediate coastline, especially in the NW corner of the state (where the highest amounts of precip and some of the coolest temperatures also tend to occur). 
+Based on the maps created in Task 2, the most notable correlations (both of which are not entirely surprising) to the LST variable are tree cover percent (and related NDVI value) and precip amount. The remaining variables -- elevation and impervious percentage do not appear to be as strongly correlated to any of the variables noted above. In terms of the relationships between LST (temperature), tree cover percent, and precipitation, it is relatively clear that (generally) areas with higher precipitation and tree cover tend to have lower temperatures. This trend is, as mentioned above, not unexpected, as the majority of this region's trees are located along the immediate coastline, especially in the area between NW CA and NW WA (where the highest amounts of precip and some of the coolest temperatures also tend to occur). 
 
 **Question 4** _Create univariate models for each of the variables listed in question 1, with LST as the dependent variable. Print the summary of each model. Write a summary of those results that indicates the direction, magnitude, and significance for each model coefficient._
 
@@ -163,6 +164,16 @@ Model 6: LST-Slope -- This model indicates a negative direction, relatively smal
 
 ```{r}
 #Code goes here
+
+model1_all_vars_tree_pct <- lm(lst_c~tree_cover_pct+prism_ppt_mm+elevation+impervious_pct+slope, data= lab6_data)
+
+summary(model1_all_vars_tree_pct) 
+
+#This model, including the variables that exhibited an R-squared (percent) value of greater than 10% (namely, tree cover percent, precip, and impervious land cover), is included for interest purposes. The model given above is likely more correct, as it includes all of the variables (each of which were statistically significant). 
+
+model2_3bigger_vars_tree_pct <- lm(lst_c~tree_cover_pct+prism_ppt_mm+impervious_pct, data= lab6_data)
+summary(model2_3bigger_vars_tree_pct)
+
 ```
 
 **Question 6** _Summarize the results of the multivariate model. What are the direction, magnitude, and significance of each coefficient? How did it change from the univariate models you created in Q4 (if at all)? What do the R2 and F-statistic values tell you about overall model fit?_
