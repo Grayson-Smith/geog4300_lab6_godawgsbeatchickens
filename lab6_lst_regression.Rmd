@@ -28,7 +28,13 @@ This lab focuses on regression techniques. You'll be analyzing the association o
 Let's import the dataset.
 
 ```{r}
-lab6_data<-st_read("geog4300_lab6_godawgsbeatchickens/data/lab6_gee_lstdata.gpkg") 
+print(getwd())
+
+print(file.exists("/Users/graysonsmith/DataScience_General/geog4300_lab6_godawgsbeatchickens/data/lab6_gee_lstdata.gpkg"))
+
+print(list.files("/Users/graysonsmith/DataScience_General/geog4300_lab6_godawgsbeatchickens/data/"))
+
+lab6_data<-st_read("DataScience_General/geog4300_lab6_godawgsbeatchickens/data/lab6_gee_lstdata.gpkg")
 ```
 
 The variables in the dataset are:
