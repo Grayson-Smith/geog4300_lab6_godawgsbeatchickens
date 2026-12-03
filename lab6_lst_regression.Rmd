@@ -185,7 +185,7 @@ summary(model3_3personalbigger_vars_tree_pct)
 
 **Question 6** _Summarize the results of the multivariate model. What are the direction, magnitude, and significance of each coefficient? How did it change from the univariate models you created in Q4 (if at all)? What do the R2 and F-statistic values tell you about overall model fit?_
 
-{Response goes here}
+Examining just the model1 given above, 
 
 **Question 7** _Use a histogram and a map to assess the normality of residuals and any spatial autocorrelation. Summarise any notable patterns that you see._
 
@@ -193,11 +193,11 @@ summary(model3_3personalbigger_vars_tree_pct)
 #Code goes here
 residuals_plot <- ggplot(model1_all_vars_tree_pct, aes(x = .resid)) +
   geom_histogram() +
-  labs(title = "Residuals for Model")
+  labs(title = "Residuals for Model1 (as examined above)")
 residuals_plot
 
-residuals_map <- tm_shape(model1_all_vars_tree_pct) + 
-  tm_bubbles(fill = ".resid", size = 0.5, fill.scale = tm_scale_intervals(style = "fisher"))
+residuals_map <- ggplot(model1_all_vars_tree_pct) + 
+  geom_sf(aes(fill = df.residual))
 residuals_map
 
 ```
