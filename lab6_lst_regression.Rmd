@@ -16,6 +16,8 @@ library(sf)
 library(tidyverse)
 library(tmap)
 library(patchwork) #Did this so I could make a better figure on Task 1
+library(car)
+library(lmtest)
 ```
 
 **Overview:**
@@ -189,6 +191,7 @@ summary(model3_3personalbigger_vars_tree_pct)
 
 ```{r}
 #Code goes here
+
 ```
 
 {Summary goes here}
@@ -197,6 +200,11 @@ summary(model3_3personalbigger_vars_tree_pct)
 
 ```{r}
 #Code goes here
+# For multicollinearity
+vif(model1_all_vars_tree_pct) 
+
+# For heteroskedasticity
+bptest(model1_all_vars_tree_pct)
 ```
 
 {Interpretation goes here}
