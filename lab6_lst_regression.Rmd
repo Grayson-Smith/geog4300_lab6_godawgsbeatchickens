@@ -208,7 +208,7 @@ Finally, in terms of the fit of this model (as told by the F-statistics and R-sq
 ```{r}
 #Code goes here
 
-lab6_data$residuals <- residuals(model1_all_vars_tree_pct) #Needed help to realize this step
+lab6_data$residuals <- residuals(model1_all_vars_tree_pct) #Needed help to realize this step -- allows me to add the residuals to the original data, which has the geographic information necessary to do the mapping
 
 residuals_plot <- ggplot(lab6_data, aes(x = residuals)) + 
   geom_histogram() +
@@ -236,9 +236,9 @@ vif(model1_all_vars_tree_pct)
 bptest(model1_all_vars_tree_pct)
 ```
 
-Based on the rule of thumb we learned in class concerning the VIF (variance inflation factor) test (i.e., looking for values above 4 to indicate meaningful multicollinearity), it does not appear that this is an issue for this model. I am somewhat surprised by this finding, given that I would have expected meaningful multicollinearity between the variables tree cover percentage and precip (which do appear to be more strongly related, but not to a yet overly meaningful amount); however, the values suggest that this is not the case. 
+Based on the rule of thumb we learned in class concerning the VIF (variance inflation factor) test (i.e., looking for values above 4 to indicate meaningful multicollinearity), it does not appear that this is an issue for this model. I am somewhat surprised by this finding, given that I would have expected meaningful multicollinearity between the variables tree cover percentage and precip given how closely realted they are to each other (which do appear to be more strongly related, but not to a yet overly meaningful amount); however, the values suggest that this is not the case.  
 
-On the other hand, the bptest performed above does imply that the data does have heteroskedastitic tendencies, given that it results in a statistically significant finding (meaning we can reject the null hypothesis that the data is not heteroskedastitic). This indicates to me that the model has an issue with variance changing at one of the tails of the distribution. This finding is not entirely surprising given that some (albeit incorrectly made) residual plots from Task 7 showed hints of the data become less constantly distributed on the higher end of the distribution. 
+On the other hand, the bptest performed above does imply that the data does have heteroskedastitic tendencies, given that it results in a statistically significant finding (meaning we can reject the null hypothesis that the data is not heteroskedastitic). This indicates to me that the model has an issue with variance changing at one of the tails of the distribution. This finding is not entirely surprising, given that there is a slightly longer tail on the left side of the residuals distribution (perhaps indicaitng that there is some "fanning out" of variance on the under-estimation side of the distribution); however, it might also be true that this 
 
 **Question 9** _How would you summarise the results of this model in a sentence or two? In addition, looking at the full model and your diagnostics, do you feel this is a model that provides meaningful results? Explain your answer. As part of your answer, consider that NDVI (or tree cover), impervious surface, and LST are all derived from satellite data, and that neighboring tracts tend to have similar values. How might each of these affect how you interpret the model?_
 
@@ -251,7 +251,7 @@ On the other hand, the bptest performed above does imply that the data does have
 
 **Lab reflection:** _How do you feel about the work you did on this lab? Was it easy, moderate, or hard? What were the biggest things you learned by completing it?_
 
-I found this lab to be of moderate difficulty -- particularly in the need to interpret my results for Tasks 6-9 -- given that I require more practice understanding exactly how to estimate factors like magnitude in a linear regression model. At the same time (as noted in the assistance disclosure provided above), I also did have some issues with the code for Task 7; however, using outside assistance on this part of the lab helped me to gain a better understanding of how to accomplish a task similar to that one in the future (and helped me realize that this was a skill we had practiced, but that I needed to be more proficient with). Beyond that, most of the other tasks were very good practice (but not necessarily difficult) because they were similar to work we performed in class. 
+I found this lab to be of moderate difficulty -- particularly in the need to interpret my results for Tasks 6-9 -- given that I require more practice understanding exactly how to estimate factors like magnitude in a linear regression model. At the same time (as noted in the assistance disclosure provided above), I also did have some issues with the code for Task 7; however, using outside assistance on this part of the lab helped me to gain a better understanding of how to accomplish a task similar to that one in the future (and helped me realize that this was a skill we had practiced, but that I needed to be more proficient with). Beyond that, most of the other tasks were very good practice (but not necessarily difficult) because they were similar to work we performed in class. Altogether, I thought that this lab was very good practice at writing code to create both uni- and multi-variate regressions, thinking about how to setup and explain those regression models, and examining the implications of those models on a real-world problem. Although I certainly have some improving to do to understand the full depth of the meaning of heteroskedastity and multicollinearity, I also thought that I learned more about each of those factors of evaulating regression models through the completion of this lab. 
 
 
 **Challenge question**
