@@ -169,10 +169,15 @@ model1_all_vars_tree_pct <- lm(lst_c~tree_cover_pct+prism_ppt_mm+elevation+imper
 
 summary(model1_all_vars_tree_pct) 
 
-#This model, including the variables that exhibited an R-squared (percent) value of greater than 10% (namely, tree cover percent, precip, and impervious land cover), is included for interest purposes. The model given above is likely more correct, as it includes all of the variables (each of which were statistically significant). 
+#This model, including the variables that exhibited an R-squared (percent) value of greater than 10% (namely, tree cover percent, precip, and slope), is included for interest purposes. The model given above is likely more correct, as it includes all of the variables (each of which were statistically significant). 
 
-model2_3bigger_vars_tree_pct <- lm(lst_c~tree_cover_pct+prism_ppt_mm+impervious_pct, data= lab6_data)
+model2_3bigger_vars_tree_pct <- lm(lst_c~tree_cover_pct+prism_ppt_mm+slope, data= lab6_data)
 summary(model2_3bigger_vars_tree_pct)
+
+#This model, including the variable that I expected to be the most important at the beginning of this lab (namely, tree cover percent, precip, and impervious percent), is also included for interest and analysis purposes. 
+
+model3_3personalbigger_vars_tree_pct <- lm(lst_c~tree_cover_pct+prism_ppt_mm+impervious_pct, data = lab6_data)
+summary(model3_3personalbigger_vars_tree_pct)
 
 ```
 
