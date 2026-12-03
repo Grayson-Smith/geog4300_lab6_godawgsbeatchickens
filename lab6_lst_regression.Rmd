@@ -191,7 +191,14 @@ summary(model3_3personalbigger_vars_tree_pct)
 
 ```{r}
 #Code goes here
+residuals_plot <- ggplot(model1_all_vars_tree_pct, aes(x = .resid)) +
+  geom_histogram() +
+  labs(title = "Residuals for Model")
+residuals_plot
 
+residuals_map <- tm_shape(model1_all_vars_tree_pct) + 
+  tm_bubbles(fill = ".resid", size = 0.5, fill.scale = tm_scale_intervals(style = "fisher"))
+residuals_map
 
 ```
 
