@@ -160,7 +160,7 @@ Model 4: LST-PRISM Precip -- This model indicates a negative direction, relative
 
 Model 5: LST-Elevation -- This model indicates a positive direction, small magnitude, and statistical signficance. Here, this means that for every 1 m increase in elevation, temp tends to increase by 0.003035°C. This number itself is rather small, and when combined with the idea that the (rough) range of elevation (approximated at around 1000 m for all but outlier elevation amounts) can only yield a ~3°C increase in temps, further suggests that the magnitude of relationship between these two variables is not that large. Further, the very low R-squared value here (indicating that elevation can only explan roughly 1.8% of temp variations) indicates that this relationship is not strong either (in addition to being small in magnitude). 
 
-Model 6: LST-Slope -- This model indicates a negative direction, relatively small magnitude, and statistical significance. Here, this means that for every 1° increase in slope, temp tends to decrease by 0.57°C -- good for a rough potential decrease of 11.4°C over the entire (rather rough) range of slope values. In my estimation, this borders between a small and moderate magnitude, as this overall variation in temp over the range of slope is roughly equal to 1/4th of the observed overall temp range. In terms of relational strength between these two variables, this seems to also be of relatively small (but not minuscule) strength, with the R-squared value indicating that slope can explain roughly 13.1% of the variation in temp. 
+Model 6: LST-Slope -- This model indicates a negative direction, somewhat moderate magnitude, and statistical significance. Here, this means that for every 1° increase in slope, temp tends to decrease by 0.57°C -- good for a rough potential decrease of 11.4°C over the entire (rather rough) range of slope values. In my estimation, this borders between a small and moderate magnitude, as this overall variation in temp over the range of slope is roughly equal to 1/4th of the observed overall temp range. In terms of relational strength between these two variables, this seems to also be of relatively small (but not minuscule) strength, with the R-squared value indicating that slope can explain roughly 13.1% of the variation in temp. 
 
 **Question 5** _Create a multivariate regression model with the variables of interest, choosing EITHER NDVI or tree cover (but not both), since both measure vegetation. You may also choose to leave out any variables that were insignificant in Q4. Use the univariate models as your guide. Print the summary of the model._
 
@@ -185,7 +185,23 @@ summary(model3_3personalbigger_vars_tree_pct)
 
 **Question 6** _Summarize the results of the multivariate model. What are the direction, magnitude, and significance of each coefficient? How did it change from the univariate models you created in Q4 (if at all)? What do the R2 and F-statistic values tell you about overall model fit?_
 
-Examining just the model1 given above, 
+Examining just the model1 given above -- given that it examines each variable (since each was statistically significant in Task 4, according to my analysis) -- I found the following relationships for each variable:
+
+- Tree Cover Percent: Negative direction, large magnitude, and statistical significance. 
+- Precip: Negative direction, moderate magnitude, *not* statistically significant.
+- Elevation: Positive direction, small magnitude, statistically significant
+- Impervious Percent: Negative direction, small magnitude, statistically significant
+- Slope: Negative direction, marginally moderate magnitude, statistically significant
+
+Here, there was not overwhelming change from the univariate analyses in Task 4; however, the changes that were noted are provided below. 
+
+- Tree Cover Percent: The direction and significance remained the same; however, the magnitude decreased. 
+- Precip: The direction remainded the same; however, the magnitude decreased notably and the multivariate regression did not find precip to be statistically significant (which I suspect is related to multicollinearity issues, as will be examined below). 
+- Elevation: No major changes were noted in direction, magnitude, or significance. 
+- Impervious Percent: The direction changed to negative for this regression model, while the magnitude remained small and significance did not change. 
+- Slope: There was not much change here either, although the magnitude seemed to decrease slightly. Direction and significance remained unchanged. 
+
+Finally, in terms of the fit of this model (as told by the F-statistics and R-squred values), it appears that this model is of relatively good fit. This all-variable model accomplished an R-squared value of 0.6527 (indicating that this model explains roughly 65.27% of the variability in temperature) and a very large F-statistic of 4450 (partially as a result of the very large sample size). Although not examined above, it should be noted that the other two models (using a subset of all the variables examined in model1 [as described above]) both had a lower R-squared values (indicated they explained less of the variation), but had higher F-statistic values. Although this required some research, it appears that this F-statistic is a result of these two additional models have relatively good predictive power with fewer predicting variables -- compared to all-vars model (model1) that explains more of the variability, but requires more variables to do so. 
 
 **Question 7** _Use a histogram and a map to assess the normality of residuals and any spatial autocorrelation. Summarise any notable patterns that you see._
 
@@ -205,7 +221,9 @@ residuals_map
 
 ```
 
-{Summary goes here}
+Starting with the histogram of the residuals, it appears that the residuals for this model are normally distributed -- providing an initial indication that there is not much of a tendency for this to model to skew toward more positive or negative estimation errors. 
+
+When examining the map of residuals to examine spatial autocorrelation, a similar story appears. Although there does appear to be some clustering of more positive residuals along the central part of CA, juxtaposed with relative clusters of negative residuals near the SW CA coastline and most of WA, the general pattern of these residuals is not overly convincing in a way that demonstrates that the residuals are particularly associated with each other in a meaningful geographic way. Combined with the relatively normal distribution examined above, this suggests to me that this model does not struggle with a certain type of error (whether that is over or under-estimation). 
 
 **Question 8** _Assess any issues with multicollinearity or heteroskedastity in this model using the techniques shown in class. Run the appropriate tests and explain what their results show you._
 
